@@ -1,7 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import Gif1 from "../../assets/gifs/1.gif";
-import Gif2 from "../../assets/gifs/2.gif";
-import Gif3 from "../../assets/gifs/3.gif";
+import { useRef, useState } from "react";
 import Aurora from "../../components/backgrounds/aurora-background/aurora-background";
 import LineWaves from "../../components/backgrounds/line-waves/line-waves";
 import NoiseOverlay from "../../components/backgrounds/noise-overlay/noise-overlay";
@@ -11,8 +8,6 @@ import { Spinner } from "../../components/misc/spinner/spinner";
 import { subscribeToNewsletter } from "../../services/newsletter.service";
 
 export function Footer({ className }: { className?: string }) {
-  const footerRef = useRef<HTMLDivElement>(null);
-  const easterEggRef = useRef<HTMLDivElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
   const [subscribeBtn, setSubscribeBtn] = useState<{
     state: "idle" | "loading" | "success" | "error";
@@ -39,42 +34,10 @@ export function Footer({ className }: { className?: string }) {
       });
   };
 
-  useEffect(() => {
-    const onScroll = () => {
-      if (!footerRef.current || !easterEggRef.current) {
-        return;
-      }
-      const targetHeight = "240px";
-      const easterEggRect = easterEggRef.current.getBoundingClientRect();
-      if (
-        easterEggRect.height !== 0 ||
-        easterEggRef.current.style.height === targetHeight
-      ) {
-        return;
-      }
-
-      const elementBottom =
-        footerRef.current.offsetTop + footerRef.current.offsetHeight;
-      const scrollBottom = window.scrollY + window.innerHeight;
-
-      if (scrollBottom + 1 >= elementBottom) {
-        easterEggRef.current.style.height = targetHeight;
-        const images = easterEggRef.current.querySelectorAll("img");
-        const randomIndex = Math.floor(Math.random() * images.length);
-        images[randomIndex].classList.remove("hidden");
-      }
-    };
-    window.addEventListener("scroll", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
   return (
     <footer
       className={`sm:p-10 p-5 relative overflow-hidden ${className}`}
       id="footer"
-      ref={footerRef}
     >
       <div className="absolute inset-0 z-0 top-[30%] bottom-[-200px] left-0 right-0 pointer-events-none">
         <div className="bg-gradient-to-r from-[#ea2845] via-[#780f20] to-[#050303] absolute inset-0 z-0 top-0 bottom-0 left-0 right-0 overflow-hidden">
@@ -338,16 +301,6 @@ export function Footer({ className }: { className?: string }) {
               </p>
             </div>
           </div>
-        </div>
-      </div>
-      <div
-        ref={easterEggRef}
-        className="z-10 relative flex justify-center items-center flex w-full overflow-hidden h-0 transition-all duration-1000"
-      >
-        <div className="p-24 pb-14">
-          <img src={Gif1} alt="Easter Egg" className="w-25 hidden" />
-          <img src={Gif2} alt="Easter Egg" className="w-25 hidden" />
-          <img src={Gif3} alt="Easter Egg" className="w-25 hidden" />
         </div>
       </div>
     </footer>
