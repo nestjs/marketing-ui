@@ -1,5 +1,6 @@
-import { Camera, Geometry, Mesh, Program, Renderer } from "ogl";
+import { Camera, Geometry, Mesh, Program } from "ogl";
 import React, { useEffect, useRef } from "react";
+import { createRenderer } from "../../../utils/create-renderer";
 
 interface ParticlesProps {
   particleCount?: number;
@@ -124,11 +125,12 @@ const Particles: React.FC<ParticlesProps> = ({
     const container = containerRef.current;
     if (!container) return;
 
-    const renderer = new Renderer({
+    const renderer = createRenderer({
       dpr: pixelRatio,
       depth: false,
       alpha: true,
     });
+    if (!renderer) return;
     const gl = renderer.gl;
     container.appendChild(gl.canvas);
     gl.clearColor(0, 0, 0, 0);

@@ -1,5 +1,6 @@
-import { Mesh, Program, Renderer, Triangle, Vec3 } from "ogl";
+import { Mesh, Program, Triangle, Vec3 } from "ogl";
 import { useEffect, useRef } from "react";
+import { createRenderer } from "../../../utils/create-renderer";
 
 interface OrbProps {
   hue?: number;
@@ -195,7 +196,8 @@ export default function Orb({
     const container = ctnDom.current;
     if (!container) return;
 
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
+    const renderer = createRenderer({ alpha: true, premultipliedAlpha: false });
+    if (!renderer) return;
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     container.appendChild(gl.canvas);
@@ -223,7 +225,7 @@ export default function Orb({
 
     const mesh = new Mesh(gl, { geometry, program });
 
-    function resize() {
+    const resize = () => {
       if (!container) return;
       const dpr = window.devicePixelRatio || 1;
       const width = container.clientWidth;
@@ -236,7 +238,7 @@ export default function Orb({
         gl.canvas.height,
         gl.canvas.width / gl.canvas.height,
       );
-    }
+    };
     window.addEventListener("resize", resize);
     resize();
 

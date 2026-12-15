@@ -1,5 +1,6 @@
-import { Mesh, Program, Renderer, Triangle } from "ogl";
+import { Mesh, Program, Triangle } from "ogl";
 import { useEffect, useRef } from "react";
+import { createRenderer } from "../../../utils/create-renderer";
 
 interface LineWavesProps {
   speed?: number;
@@ -165,7 +166,8 @@ export default function LineWaves({
   useEffect(() => {
     if (!containerRef.current) return;
     const container = containerRef.current;
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: false });
+    const renderer = createRenderer({ alpha: true, premultipliedAlpha: false });
+    if (!renderer) return;
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
 
@@ -185,7 +187,7 @@ export default function LineWaves({
       targetMouse = [0.5, 0.5];
     }
 
-    function resize() {
+    const resize = () => {
       renderer.setSize(container.offsetWidth, container.offsetHeight);
       if (program) {
         program.uniforms.uResolution.value = [
@@ -194,7 +196,7 @@ export default function LineWaves({
           gl.canvas.width / gl.canvas.height,
         ];
       }
-    }
+    };
     window.addEventListener("resize", resize);
 
     resize();
@@ -240,7 +242,7 @@ export default function LineWaves({
 
     let animationFrameId: number;
 
-    function update(time: number) {
+    const update = (time: number) => {
       animationFrameId = requestAnimationFrame(update);
       program.uniforms.uTime.value = time * 0.001;
 
@@ -255,7 +257,7 @@ export default function LineWaves({
       }
 
       renderer.render({ scene: mesh });
-    }
+    };
     animationFrameId = requestAnimationFrame(update);
 
     return () => {

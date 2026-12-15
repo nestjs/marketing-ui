@@ -1,5 +1,6 @@
-import { Color, Mesh, Program, Renderer, Triangle } from "ogl";
+import { Color, Mesh, Program, Triangle } from "ogl";
 import { useEffect, useRef, useState } from "react";
+import { createRenderer } from "../../../utils/create-renderer";
 
 const DEFAULT_GLOW = "#e0234e";
 const VERT = `#version 300 es
@@ -204,12 +205,17 @@ export default function Aurora(props: AuroraProps) {
     const ctn = ctnDom.current;
     if (!ctn || !isVisible) return;
 
-    const renderer = new Renderer({
+    const renderer = createRenderer({
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       dpr: Math.min(window.devicePixelRatio, 1.5),
     });
+    if (!renderer) {
+      // The page stays hidden until the background is ready.
+      props.onReady?.();
+      return;
+    }
 
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
@@ -219,7 +225,7 @@ export default function Aurora(props: AuroraProps) {
 
     let program: Program | undefined;
 
-    function resize() {
+    const resize = () => {
       if (!ctn) return;
       const width = Math.max(ctn.offsetWidth, 800);
       const height = ctn.offsetHeight;
@@ -228,7 +234,7 @@ export default function Aurora(props: AuroraProps) {
       if (program) {
         program.uniforms.uResolution.value = [width, height];
       }
-    }
+    };
 
     window.addEventListener("resize", resize);
 

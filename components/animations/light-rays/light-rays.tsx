@@ -1,5 +1,6 @@
-import { Mesh, Program, Renderer, Triangle } from "ogl";
+import { Mesh, Program, type Renderer, Triangle } from "ogl";
 import { useEffect, useRef, useState } from "react";
+import { createRenderer } from "../../../utils/create-renderer";
 
 export type RaysOrigin =
   | "top-center"
@@ -151,11 +152,12 @@ const LightRays: React.FC<LightRaysProps> = ({
 
       if (!containerRef.current) return;
 
-      const renderer = new Renderer({
+      const renderer = createRenderer({
         dpr: Math.min(window.devicePixelRatio, 2),
         alpha: true,
         premultipliedAlpha: false,
       });
+      if (!renderer) return;
       rendererRef.current = renderer;
 
       const gl = renderer.gl;
