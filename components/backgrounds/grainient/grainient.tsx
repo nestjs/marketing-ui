@@ -1,5 +1,6 @@
-import { Mesh, Program, Renderer, Triangle } from "ogl";
+import { Mesh, Program, Triangle } from "ogl";
 import React, { useEffect, useRef } from "react";
+import { createRenderer } from "../../../utils/create-renderer";
 
 interface GrainientProps {
   timeSpeed?: number;
@@ -158,12 +159,13 @@ const Grainient: React.FC<GrainientProps> = ({
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const renderer = new Renderer({
+    const renderer = createRenderer({
       webgl: 2,
       alpha: true,
       antialias: false,
       dpr: Math.min(window.devicePixelRatio || 1, 2),
     });
+    if (!renderer) return;
 
     const gl = renderer.gl;
     const canvas = gl.canvas as HTMLCanvasElement;
